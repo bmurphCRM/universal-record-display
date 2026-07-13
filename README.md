@@ -2,7 +2,12 @@
 
 ## Overview
 
-The **Universal Record Display** is a configurable Lightning Web Component (LWC) suite that provides a dynamic, themeable interface for viewing, searching, sorting, creating, and deleting Salesforce records for any SObject. It is designed for placement on Lightning App Pages, Record Pages, Home Pages, and Experience Cloud pages via App Builder with zero code changes required by administrators.
+The **Universal Record Display** is a configurable Lightning Web Component (LWC) suite that provides a dynamic, themeable interface for viewing, searching, sorting, creating, and deleting Salesforce records for any SObject. It is designed for placement on Lightning App Pages, Record Pages, Home Pages, and Experience Cloud pages via App Builder with zero code changes required by administrators. - Vibe Coded by Brian Murphy with Agentforce Vibes
+
+<img width="1663" height="650" alt="image" src="https://github.com/user-attachments/assets/a62c45ec-b98f-4b2b-ae24-2068bb36d129" /><br><br>
+<img width="1606" height="630" alt="image" src="https://github.com/user-attachments/assets/493fa879-b8cf-4648-829f-733e1deef1da" />
+
+
 
 ---
 
