@@ -1,0 +1,72 @@
+<template>
+    <div class="carousel-container">
+        <template lwc:if={currentRecord}>
+            <div class="carousel-viewport">
+                <!-- Previous Arrow -->
+                <button class="carousel-arrow prev-arrow"
+                    onclick={handlePrevious}
+                    disabled={hasPreviousDisabled}
+                    aria-label="Previous record"
+                    title="Previous">
+                    <lightning-icon icon-name="utility:chevronleft" size="small"></lightning-icon>
+                </button>
+
+                <!-- Slide Content -->
+                <article class="carousel-slide"
+                    onclick={handleRecordClick}
+                    role="button"
+                    tabindex="0"
+                    aria-label={currentRecord.title}>
+                    <div class="slide-header">
+                        <h3 class="slide-title">{currentRecord.title}</h3>
+                        <span class="slide-position">{positionText}</span>
+                    </div>
+                    <div class="slide-body">
+                        <template for:each={currentRecord.fields} for:item="field">
+                            <div key={field.key} class="slide-field">
+                                <span class="slide-field-label">{field.label}</span>
+                                <template lwc:if={field.isPill}>
+                                    <span class="urd-pill" style={field.pillStyle}>
+                                        {field.value}
+                                    </span>
+                                </template>
+                                <template lwc:elseif={field.value}>
+                                    <span class="slide-field-value">{field.value}</span>
+                                </template>
+                                <template lwc:else>
+                                    <span class="slide-field-empty">—</span>
+                                </template>
+                            </div>
+                        </template>
+                    </div>
+                    <div class="slide-footer">
+                        <span class="slide-hint">Click to view record details →</span>
+                    </div>
+                </article>
+
+                <!-- Next Arrow -->
+                <button class="carousel-arrow next-arrow"
+                    onclick={handleNext}
+                    disabled={hasNextDisabled}
+                    aria-label="Next record"
+                    title="Next">
+                    <lightning-icon icon-name="utility:chevronright" size="small"></lightning-icon>
+                </button>
+            </div>
+
+            <!-- Dot Indicators -->
+            <div class="carousel-dots" role="tablist" aria-label="Slide navigation">
+                <template for:each={dots} for:item="dot">
+                    <button key={dot.index}
+                        class={dot.className}
+                        data-index={dot.index}
+                        onclick={handleDotClick}
+                        role="tab"
+                        aria-selected={dot.isActive}
+                        aria-label={dot.index}
+                    ></button>
+                </template>
+            </div>
+        </template>
+    </div>
+</template>

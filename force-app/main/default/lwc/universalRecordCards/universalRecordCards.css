@@ -1,0 +1,121 @@
+.cards-grid {
+    display: grid;
+    gap: 16px;
+    padding: 20px;
+}
+
+.urd-card {
+    background: var(--urd-background, #ffffff);
+    border: 1px solid #e0e0e0;
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    display: flex;
+    flex-direction: column;
+}
+
+.urd-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    border-color: var(--urd-primary, #1565C0);
+}
+
+.urd-card:focus {
+    outline: 2px solid var(--urd-primary, #1565C0);
+    outline-offset: 2px;
+}
+
+.card-header {
+    padding: 14px 16px 10px;
+    background: linear-gradient(135deg, var(--urd-primary, #1565C0), var(--urd-accent, #0D47A1));
+    color: #ffffff;
+}
+
+.card-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.card-body {
+    padding: 12px 16px;
+    flex: 1;
+}
+
+.card-field {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px 0;
+    border-bottom: 1px solid #f5f5f5;
+}
+
+.card-field:last-child {
+    border-bottom: none;
+}
+
+.card-field-label {
+    font-size: 0.75rem;
+    color: var(--urd-accent, #546E7A);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.card-field-value {
+    font-size: 0.85rem;
+    color: var(--urd-text, #212121);
+    font-weight: 500;
+    text-align: right;
+    max-width: 60%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.card-field-empty {
+    color: #bdbdbd;
+}
+
+.urd-pill {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
+
+.card-footer {
+    padding: 8px 16px;
+    border-top: 1px solid #f0f0f0;
+    text-align: right;
+}
+
+.card-action-hint {
+    font-size: 0.75rem;
+    color: var(--urd-primary, #1565C0);
+    font-weight: 500;
+}
+
+@media (max-width: 1024px) {
+    .cards-grid {
+        grid-template-columns: repeat(3, 1fr) !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .cards-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .cards-grid {
+        grid-template-columns: 1fr !important;
+    }
+}

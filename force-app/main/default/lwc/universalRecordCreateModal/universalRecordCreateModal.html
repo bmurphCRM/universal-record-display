@@ -1,0 +1,176 @@
+<template>
+    <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open" aria-modal="true" aria-label="Create new record">
+        <div class="slds-modal__container">
+            <div class="modal-header">
+                <h2 class="modal-title">New {objectApiName} Record</h2>
+                <lightning-button-icon
+                    icon-name="utility:close"
+                    alternative-text="Close"
+                    onclick={handleCancel}
+                    class="close-btn"
+                ></lightning-button-icon>
+            </div>
+
+            <div class="modal-body">
+                <template lwc:if={isLoading}>
+                    <div class="modal-spinner">
+                        <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+                    </div>
+                </template>
+
+                <template lwc:if={error}>
+                    <div class="modal-error">
+                        <lightning-icon icon-name="utility:error" size="small" variant="error"></lightning-icon>
+                        <span>{error}</span>
+                    </div>
+                </template>
+
+                <template lwc:if={hasFields}>
+                    <div class="form-grid">
+                        <template for:each={formFields} for:item="field">
+                            <div key={field.apiName} class="form-field">
+                                <!-- Text/String -->
+                                <template lwc:if={field.isText}>
+                                    <lightning-input
+                                        label={field.label}
+                                        data-field={field.apiName}
+                                        required={field.isRequired}
+                                        value={field.value}
+                                        onchange={handleFieldChange}
+                                    ></lightning-input>
+                                </template>
+
+                                <!-- Number/Currency/Percent -->
+                                <template lwc:if={field.isNumber}>
+                                    <lightning-input
+                                        type="number"
+                                        label={field.label}
+                                        data-field={field.apiName}
+                                        required={field.isRequired}
+                                        value={field.value}
+                                        onchange={handleFieldChange}
+                                        step="any"
+                                    ></lightning-input>
+                                </template>
+
+                                <!-- Date -->
+                                <template lwc:if={field.isDate}>
+                                    <lightning-input
+                                        type="date"
+                                        label={field.label}
+                                        data-field={field.apiName}
+                                        required={field.isRequired}
+                                        value={field.value}
+                                        onchange={handleFieldChange}
+                                    ></lightning-input>
+                                </template>
+
+                                <!-- DateTime -->
+                                <template lwc:if={field.isDateTime}>
+                                    <lightning-input
+                                        type="datetime"
+                                        label={field.label}
+                                        data-field={field.apiName}
+                                        required={field.isRequired}
+                                        value={field.value}
+                                        onchange={handleFieldChange}
+                                    ></lightning-input>
+                                </template>
+
+                                <!-- Checkbox -->
+                                <template lwc:if={field.isCheckbox}>
+                                    <lightning-input
+                                        type="checkbox"
+                                        label={field.label}
+                                        data-field={field.apiName}
+                                        checked={field.value}
+                                        onchange={handleFieldChange}
+                                    ></lightning-input>
+                                </template>
+
+                                <!-- Picklist -->
+                                <template lwc:if={field.isPicklist}>
+                                    <lightning-combobox
+                                        label={field.label}
+                                        data-field={field.apiName}
+                                        required={field.isRequired}
+                                        value={field.value}
+                                        options={field.picklistOptions}
+                                        onchange={handleFieldChange}
+                                        placeholder="Select an option..."
+                                    ></lightning-combobox>
+                                </template>
+
+                                <!-- Textarea -->
+                                <template lwc:if={field.isTextarea}>
+                                    <lightning-textarea
+                                        label={field.label}
+                                        data-field={field.apiName}
+                                        required={field.isRequired}
+                                        value={field.value}
+                                        onchange={handleFieldChange}
+                                    ></lightning-textarea>
+                                </template>
+
+                                <!-- Email -->
+                                <template lwc:if={field.isEmail}>
+                                    <lightning-input
+                                        type="email"
+                                        label={field.label}
+                                        data-field={field.apiName}
+                                        required={field.isRequired}
+                                        value={field.value}
+                                        onchange={handleFieldChange}
+                                    ></lightning-input>
+                                </template>
+
+                                <!-- Phone -->
+                                <template lwc:if={field.isPhone}>
+                                    <lightning-input
+                                        type="tel"
+                                        label={field.label}
+                                        data-field={field.apiName}
+                                        required={field.isRequired}
+                                        value={field.value}
+                                        onchange={handleFieldChange}
+                                    ></lightning-input>
+                                </template>
+
+                                <!-- URL -->
+                                <template lwc:if={field.isUrl}>
+                                    <lightning-input
+                                        type="url"
+                                        label={field.label}
+                                        data-field={field.apiName}
+                                        required={field.isRequired}
+                                        value={field.value}
+                                        onchange={handleFieldChange}
+                                    ></lightning-input>
+                                </template>
+                            </div>
+                        </template>
+                    </div>
+                </template>
+
+                <template lwc:if={noFieldsMessage}>
+                    <p class="no-fields-msg">No createable fields available for the selected configuration.</p>
+                </template>
+            </div>
+
+            <div class="modal-footer">
+                <lightning-button
+                    label="Cancel"
+                    onclick={handleCancel}
+                ></lightning-button>
+                <lightning-button
+                    label="Save"
+                    variant="brand"
+                    onclick={handleSave}
+                    disabled={isLoading}
+                    class="save-btn"
+                ></lightning-button>
+            </div>
+        </div>
+    </section>
+    <div class="slds-backdrop slds-backdrop_open"></div>
+</template>

@@ -1,0 +1,130 @@
+.list-container {
+    overflow-x: auto;
+    padding: 0 4px;
+}
+
+.urd-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 0.875rem;
+}
+
+.urd-th {
+    padding: 12px 16px;
+    text-align: left;
+    font-weight: 600;
+    color: var(--urd-primary, #1565C0);
+    border-bottom: 2px solid var(--urd-primary, #1565C0);
+    background-color: var(--urd-secondary, #E3F2FD);
+    cursor: pointer;
+    user-select: none;
+    white-space: nowrap;
+    transition: background-color 0.15s;
+}
+
+.urd-th:hover {
+    background-color: var(--urd-primary, #1565C0);
+    color: #ffffff;
+}
+
+.th-content {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.sort-icon {
+    --slds-c-icon-color-foreground-default: currentColor;
+}
+
+.actions-th {
+    width: 100px;
+    text-align: center;
+    cursor: default;
+}
+
+.actions-th:hover {
+    background-color: var(--urd-secondary, #E3F2FD);
+    color: var(--urd-primary, #1565C0);
+}
+
+.urd-row {
+    cursor: pointer;
+    transition: background-color 0.15s, transform 0.1s;
+}
+
+.urd-row:nth-child(even) {
+    background-color: var(--urd-secondary, #f8f9fa);
+}
+
+.urd-row:hover {
+    background-color: var(--urd-secondary, #E3F2FD);
+    box-shadow: inset 3px 0 0 var(--urd-primary, #1565C0);
+}
+
+.urd-td {
+    padding: 10px 16px;
+    border-bottom: 1px solid #e0e0e0;
+    vertical-align: middle;
+}
+
+.actions-td {
+    text-align: center;
+    white-space: nowrap;
+}
+
+.urd-pill {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
+
+.field-value {
+    color: var(--urd-text, #212121);
+}
+
+.field-empty {
+    color: #9e9e9e;
+}
+
+.delete-btn {
+    --slds-c-icon-color-foreground-default: #C62828;
+}
+
+@media (max-width: 768px) {
+    .urd-table {
+        display: block;
+    }
+
+    .urd-table thead {
+        display: none;
+    }
+
+    .urd-table tbody,
+    .urd-table tr,
+    .urd-table td {
+        display: block;
+    }
+
+    .urd-row {
+        margin-bottom: 12px;
+        border: 1px solid #e0e0e0;
+        border-radius: 8px;
+        padding: 8px;
+    }
+
+    .urd-td {
+        padding: 6px 12px;
+        border-bottom: none;
+    }
+
+    .urd-td::before {
+        content: attr(data-label) ": ";
+        font-weight: 600;
+        color: var(--urd-primary, #1565C0);
+    }
+}

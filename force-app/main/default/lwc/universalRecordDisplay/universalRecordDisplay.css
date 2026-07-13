@@ -1,0 +1,162 @@
+:host {
+    display: block;
+}
+
+.urd-container {
+    font-family: 'Salesforce Sans', Arial, sans-serif;
+    background-color: var(--urd-background, #ffffff);
+    color: var(--urd-text, #212121);
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+}
+
+.urd-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 16px 20px;
+    background-color: var(--urd-secondary, #f5f5f5);
+    border-bottom: 2px solid var(--urd-primary, #1565C0);
+}
+
+.urd-toolbar-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.urd-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--urd-primary, #1565C0);
+    margin: 0;
+}
+
+.urd-count {
+    font-size: 0.85rem;
+    color: var(--urd-accent, #455A64);
+    font-weight: 500;
+}
+
+.urd-toolbar-center {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+    justify-content: center;
+}
+
+.urd-search {
+    min-width: 200px;
+    max-width: 300px;
+}
+
+.urd-sort {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.urd-toolbar-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.urd-view-toggle {
+    display: flex;
+    border: 1px solid var(--urd-primary, #1565C0);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.view-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 10px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.view-btn:hover {
+    background-color: var(--urd-secondary, #E3F2FD);
+}
+
+.view-btn.active {
+    background-color: var(--urd-primary, #1565C0);
+    --slds-c-icon-color-foreground-default: #ffffff;
+}
+
+.urd-create-btn {
+    --sds-c-button-brand-color-background: var(--urd-primary, #1565C0);
+    --sds-c-button-brand-color-background-hover: var(--urd-accent, #0D47A1);
+    --sds-c-button-brand-color-border: var(--urd-primary, #1565C0);
+}
+
+.urd-error {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    background-color: #FFEBEE;
+    color: #C62828;
+    border-left: 4px solid #C62828;
+    margin: 12px 20px;
+    border-radius: 4px;
+}
+
+.urd-spinner {
+    display: flex;
+    justify-content: center;
+    padding: 40px;
+}
+
+.urd-load-more {
+    display: flex;
+    justify-content: center;
+    padding: 16px;
+}
+
+.urd-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 60px 20px;
+    color: var(--urd-accent, #455A64);
+}
+
+.urd-empty p {
+    font-size: 1.1rem;
+    margin: 0;
+}
+
+.sort-direction-btn {
+    --sds-c-button-icon-color-foreground: var(--urd-primary, #1565C0);
+}
+
+@media (max-width: 768px) {
+    .urd-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .urd-toolbar-center {
+        flex-direction: column;
+    }
+
+    .urd-search {
+        max-width: 100%;
+        min-width: auto;
+    }
+
+    .urd-toolbar-right {
+        justify-content: space-between;
+    }
+}

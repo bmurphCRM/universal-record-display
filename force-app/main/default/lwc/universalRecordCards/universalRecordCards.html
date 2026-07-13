@@ -1,0 +1,38 @@
+<template>
+    <div class="cards-grid" style={gridStyle}>
+        <template for:each={processedRecords} for:item="record">
+            <article key={record.id}
+                class="urd-card"
+                data-id={record.id}
+                onclick={handleCardClick}
+                tabindex="0"
+                role="button"
+                aria-label={record.title}>
+                <div class="card-header">
+                    <h3 class="card-title">{record.title}</h3>
+                </div>
+                <div class="card-body">
+                    <template for:each={record.fields} for:item="field">
+                        <div key={field.key} class="card-field">
+                            <span class="card-field-label">{field.label}</span>
+                            <template lwc:if={field.isPill}>
+                                <span class="urd-pill" style={field.pillStyle}>
+                                    {field.value}
+                                </span>
+                            </template>
+                            <template lwc:elseif={field.value}>
+                                <span class="card-field-value">{field.value}</span>
+                            </template>
+                            <template lwc:else>
+                                <span class="card-field-empty">—</span>
+                            </template>
+                        </div>
+                    </template>
+                </div>
+                <div class="card-footer">
+                    <span class="card-action-hint">Click to view →</span>
+                </div>
+            </article>
+        </template>
+    </div>
+</template>

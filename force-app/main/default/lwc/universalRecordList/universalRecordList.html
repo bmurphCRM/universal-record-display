@@ -1,0 +1,76 @@
+<template>
+    <div class="list-container">
+        <table class="urd-table" role="grid" aria-label="Record list">
+            <thead>
+                <tr>
+                    <template for:each={columnsWithSort} for:item="col">
+                        <th key={col.apiName}
+                            scope="col"
+                            class="urd-th"
+                            aria-sort={col.ariaSort}
+                            data-field={col.apiName}
+                            onclick={handleColumnSort}
+                            role="columnheader">
+                            <span class="th-content">
+                                <span>{col.label}</span>
+                                <template lwc:if={col.isSorted}>
+                                    <lightning-icon
+                                        icon-name={col.sortIcon}
+                                        size="xx-small"
+                                        class="sort-icon"
+                                    ></lightning-icon>
+                                </template>
+                            </span>
+                        </th>
+                    </template>
+                    <th scope="col" class="urd-th actions-th">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <template for:each={processedRecords} for:item="record">
+                    <tr key={record.id}
+                        class="urd-row"
+                        data-id={record.id}
+                        onclick={handleRowClick}
+                        tabindex="0">
+                        <template for:each={record.fields} for:item="field">
+                            <td key={field.key} class="urd-td" data-label={field.label}>
+                                <template lwc:if={field.isPill}>
+                                    <span class="urd-pill" style={field.pillStyle}>
+                                        {field.value}
+                                    </span>
+                                </template>
+                                <template lwc:elseif={field.value}>
+                                    <span class="field-value">{field.value}</span>
+                                </template>
+                                <template lwc:else>
+                                    <span class="field-empty">—</span>
+                                </template>
+                            </td>
+                        </template>
+                        <td class="urd-td actions-td">
+                            <lightning-button-icon
+                                icon-name="utility:edit"
+                                alternative-text="Edit"
+                                title="Edit"
+                                size="small"
+                                data-id={record.id}
+                                onclick={handleEdit}
+                            ></lightning-button-icon>
+                            <lightning-button-icon
+                                icon-name="utility:delete"
+                                alternative-text="Delete"
+                                title="Delete"
+                                size="small"
+                                variant="bare"
+                                data-id={record.id}
+                                onclick={handleDelete}
+                                class="delete-btn"
+                            ></lightning-button-icon>
+                        </td>
+                    </tr>
+                </template>
+            </tbody>
+        </table>
+    </div>
+</template>

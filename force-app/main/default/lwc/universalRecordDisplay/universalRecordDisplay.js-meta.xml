@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <isExposed>true</isExposed>
+    <targets>
+        <target>lightning__AppPage</target>
+        <target>lightning__RecordPage</target>
+        <target>lightning__HomePage</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__AppPage,lightning__RecordPage,lightning__HomePage">
+            <property name="objectApiName" type="String" label="Object API Name" description="API name of the SObject to display (e.g. Account, Case)" required="true" />
+            <property name="fields" type="String" label="Fields (comma-separated API names)" description="Comma-separated list of field API names to display" required="true" />
+            <property name="defaultViewMode" type="String" label="Default View Mode" datasource="List,Card,Carousel" default="Card" />
+            <property name="recordsPerPage" type="Integer" label="Records Per Page" default="10" min="1" max="200" />
+            <property name="sortField" type="String" label="Default Sort Field" description="API name of the field to sort by" />
+            <property name="sortDirection" type="String" label="Sort Direction" datasource="ASC,DESC" default="ASC" />
+            <property name="theme" type="String" label="Color Theme" datasource="Ocean Blue,Sunset Orange,Forest Green,Royal Purple,Cherry Red,Midnight Dark,Golden Amber,Teal Breeze,Coral Pink,Slate Gray,Indigo Night,Lime Fresh,Espresso Brown,Cyan Wave,Rose Garden" default="Ocean Blue" />
+            <property name="primaryColorOverride" type="String" label="Primary Color Override (hex)" description="e.g. #1565C0" />
+            <property name="secondaryColorOverride" type="String" label="Secondary Color Override (hex)" />
+            <property name="accentColorOverride" type="String" label="Accent Color Override (hex)" />
+            <property name="textColorOverride" type="String" label="Text Color Override (hex)" />
+            <property name="backgroundColorOverride" type="String" label="Background Color Override (hex)" />
+            <property name="pillFields" type="String" label="Pill Fields (comma-separated)" description="Fields to render as colored pills (e.g. Status,Type)" />
+            <property name="showSearch" type="Boolean" label="Show Search Bar" default="true" />
+            <property name="searchFields" type="String" label="Search Fields (comma-separated API names)" description="Fields to search on, e.g. Name,Email,Phone. Defaults to Name if blank." />
+            <property name="cardsPerRow" type="Integer" label="Cards Per Row" default="5" min="1" max="10" />
+            <property name="allowCreate" type="Boolean" label="Allow Record Creation" default="true" />
+            <property name="otherComments" type="String" label="Other Comments" description="Admin-only ad hoc comment (not displayed in UI)" />
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>
